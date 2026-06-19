@@ -1,0 +1,46 @@
+services:
+  windrose:
+    image: slymer29/gnp-windrose:latest
+    container_name: gnp-windrose
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    ports:
+      - "7777:7777/udp"
+      - "7778:7778/udp"
+      - "7777:7777/tcp"
+
+    environment:
+      GNP_TZ: "Europe/Paris"
+      GNP_PUID: "1000"
+      GNP_PGID: "1000"
+
+      GNP_GAME_UPDATE: "true"
+      GNP_VALIDATE_FILES: "false"
+      GNP_STEAM_APP_ID: "4129620"
+      GNP_STEAM_USER: "anonymous"
+      GNP_STEAM_PASSWORD: ""
+
+      GNP_SERVER_NAME: "Mon serveur Windrose"
+      GNP_SERVER_PASSWORD: ""
+      GNP_MAX_PLAYERS: "4"
+      GNP_WORLD_ID: ""
+
+      GNP_GAME_PORT: "7777"
+      GNP_PEER_PORT: "7778"
+
+      GNP_USE_WINE: "true"
+      GNP_WINEPREFIX: "/opt/wine/windrose"
+      GNP_WINEARCH: "win64"
+      GNP_DISPLAY: ":99"
+      GNP_XVFB_RESOLUTION: "1024x768x16"
+      GNP_WINEDEBUG: "-all"
+
+      GNP_SERVER_EXE: "WindroseServer.exe"
+      GNP_START_ARGS: ""
+
+    volumes:
+      - ./data/server:/opt/games/server
+      - ./data/config:/opt/games/config
+      - ./data/wine:/opt/wine
+      - ./data/steamcmd:/opt/steamcmd
